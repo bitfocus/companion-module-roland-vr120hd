@@ -6,11 +6,11 @@ module.exports = {
 		let self = this
 		let variables = []
 
-		variables.push({ name: 'model', label: 'Model' })
-		variables.push({ name: 'version', label: 'Version' })
+		variables.push({ variableId: 'model', name: 'Model' })
+		variables.push({ variableId: 'version', name: 'Version' })
 
 		for (let i = 0; i < self.TALLYDATA.length; i++) {
-			variables.push({ name: 'tally_' + self.TALLYDATA[i].shortlabel, label: self.TALLYDATA[i].label + ' Tally' })
+			variables.push({ variableId: 'tally_' + self.TALLYDATA[i].shortlabel, name: self.TALLYDATA[i].label + ' Tally' })
 		}
 
 		this.setVariableDefinitions(variables)
@@ -23,8 +23,8 @@ module.exports = {
 		let self = this
 
 		try {
-			self.setVariable('model', self.MODEL)
-			self.setVariable('version', self.VERSION)
+			self.setVariableValues({ model: self.MODEL })
+			self.setVariableValues({ version: self.VERSION })
 			for (let i = 0; i < self.TALLYDATA.length; i++) {
 				let state = 'Off'
 
@@ -34,7 +34,7 @@ module.exports = {
 					state = 'Preview'
 				}
 
-				self.setVariable('tally_' + self.TALLYDATA[i].shortlabel, state)
+				self.setVariableValues({ ['tally_' + self.TALLYDATA[i].shortlabel]: state })
 			}
 		} catch (error) {
 			self.log('error', 'Error setting Variables from Device: ' + String(error))
